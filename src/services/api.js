@@ -2,7 +2,7 @@ import axios from 'axios';
 
 
 const api = axios.create({
-  baseURL: 'https://humran-backend.onrender.com',
+ baseURL: 'https://humran-backend.onrender.com/api',
   timeout: 15000,
 });
 
@@ -24,7 +24,7 @@ api.interceptors.response.use(
 );
 
 export const authAPI = {
-  login:          (data)     => api.post('/auth/login', data),
+  login:          (data)     => api.post('/api/auth/login', data),
   me:             ()         => api.get('/auth/me'),
   changePassword: (data)     => api.put('/auth/change-password', data),
 };
